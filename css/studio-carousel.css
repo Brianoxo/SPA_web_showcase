@@ -1,0 +1,235 @@
+/* 將本檔放在原專案的 css 資料夾，於 Bootstrap 與 myall.css 後載入。 */
+.studio-ad {
+  --studio-gutter: clamp(1.25rem, 8vw, 9rem);
+  background-color: #121819;
+}
+
+.studio-ad .carousel-item {
+  isolation: isolate;
+  height: 88vh;
+  background: url("../images/1.jpg") center 46% / cover no-repeat;
+}
+
+/* s03 的三張投影片各自指定背景圖。 */
+#s03 .studio-ad .carousel-item.studio-ad--sketch {
+  background-image: url("../images/1.jpg");
+}
+
+#s03 .studio-ad .carousel-item.studio-ad--watercolor {
+  background-image: url("../images/2.jpg");
+}
+
+#s03 .studio-ad .carousel-item.studio-ad--creative {
+  background-image: url("../images/3.jpg");
+}
+
+/* 投影片及其他內容區塊共用三組主題色。 */
+.studio-ad--sketch {
+  --studio-accent: #ffb5a7;
+  --studio-bright: #ff937e;
+  --studio-shadow: 40, 15, 25;
+}
+
+.studio-ad--watercolor {
+  --studio-accent: #bceecd;
+  --studio-bright: #87d9b2;
+  --studio-shadow: 9, 33, 29;
+}
+
+.studio-ad--creative {
+  --studio-accent: #ffe5a4;
+  --studio-bright: #ffc979;
+  --studio-shadow: 38, 27, 17;
+}
+
+.studio-ad .carousel-item::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--studio-shadow), 0.99),
+    rgba(var(--studio-shadow), 0.91) 35%,
+    rgba(var(--studio-shadow), 0.70) 58%,
+    rgba(var(--studio-shadow), 0.13)
+  );
+  content: "";
+  pointer-events: none;
+}
+
+/* 左側文案垂直置中，矮視窗可捲動閱讀。 */
+.studio-ad .studio-ad__caption {
+  inset: 4rem var(--studio-gutter);
+  display: flex;
+  flex-direction: column;
+  padding: 0.375rem;
+  overflow: auto;
+  color: #fff;
+  text-align: left;
+}
+
+.studio-ad__content {
+  flex: none;
+  width: min(100%, 35rem);
+  margin-block: auto;
+}
+
+.studio-ad__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.875rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--studio-accent);
+  border-radius: 999px;
+  background: rgba(var(--studio-shadow), 0.55);
+  color: var(--studio-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.studio-ad__title {
+  margin: 0 0 0.875rem;
+  font-size: clamp(1.75rem, 4.3vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+}
+
+.studio-ad__title span {
+  color: var(--studio-accent);
+}
+
+.studio-ad__copy {
+  max-width: 28rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.75;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.studio-ad__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--studio-accent), var(--studio-bright));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  color: #1c1719;
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .studio-ad__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.studio-ad button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* 切換按鈕集中在底部，讓文案與 CTA 保持可操作。 */
+.studio-ad .carousel-control-prev,
+.studio-ad .carousel-control-next {
+  top: auto;
+  bottom: 0.75rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background-color: rgba(18, 24, 25, 0.85);
+  opacity: 1;
+}
+
+.studio-ad .carousel-control-prev {
+  left: var(--studio-gutter);
+}
+
+.studio-ad .carousel-control-next {
+  right: var(--studio-gutter);
+}
+
+.studio-ad .carousel-control-prev-icon,
+.studio-ad .carousel-control-next-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.studio-ad .carousel-indicators {
+  bottom: 0.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  height: 44px;
+  margin: 0 calc(var(--studio-gutter) + 50px);
+}
+
+.studio-ad .carousel-indicators [data-bs-target] {
+  box-sizing: border-box;
+  width: clamp(1rem, 5vw, 2rem);
+  height: 24px;
+  margin: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  background-color: #fff;
+  opacity: 0.65;
+}
+
+.studio-ad .carousel-indicators .active {
+  opacity: 1;
+}
+
+/* 平板與手機的文案可能跨到照片右側，因此提高遮罩濃度。 */
+@media (max-width: 991.98px) {
+  .studio-ad {
+    --studio-gutter: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .studio-ad .carousel-item {
+    background-position: 58% center;
+  }
+
+  .studio-ad .carousel-item::before {
+    background: linear-gradient(
+      90deg,
+      rgba(var(--studio-shadow), 0.97),
+      rgba(var(--studio-shadow), 0.86) 62%,
+      rgba(var(--studio-shadow), 0.68)
+    );
+  }
+}
+
+@media (max-height: 540px) {
+  .studio-ad .studio-ad__caption {
+    top: 0.5rem;
+  }
+
+  .studio-ad__title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .studio-ad__tag,
+  .studio-ad__title,
+  .studio-ad__copy {
+    margin-bottom: 0.625rem;
+  }
+
+  .studio-ad__copy {
+    line-height: 1.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-ad__cta,
+  .studio-ad__cta:hover {
+    transform: none;
+    transition: none;
+  }
+}

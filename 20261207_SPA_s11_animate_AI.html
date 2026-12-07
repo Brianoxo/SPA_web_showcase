@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPA練習 - 繪畫補習班官方網站</title>
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/myall.css" />
+    <link rel="stylesheet" href="css/studio-carousel.css" />
+    <link rel="stylesheet" href="css/animate.min.css">
+    
+    <style>
+      .studio-nav-link,
+      .studio-account-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 44px;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .studio-nav-link > i,
+      .studio-account-button > i {
+        flex: 0 0 1.25em;
+        text-align: center;
+      }
+
+      .navbar-nav .studio-nav-link:hover,
+      .navbar-nav .studio-nav-link:focus-visible {
+        color: var(--bs-dark) !important;
+        background-color: var(--bs-light);
+      }
+
+      .studio-search input {
+        min-width: 0;
+      }
+
+      @media (min-width: 992px) {
+        .studio-nav-link {
+          width: 7.5rem;
+        }
+        .studio-search {
+          width: 11rem;
+        }
+      }
+
+      /* S04 沿用 s03 水彩主題的色彩變數，樣式僅套用本區。 */
+      #s04 {
+        padding-block: clamp(2.75rem, 7vw, 6rem);
+        background: linear-gradient(
+          155deg,
+          rgb(var(--studio-shadow)),
+          #121819 65%
+        );
+        color: #f4f9f6;
+      }
+
+      #s04 .s04-photo {
+        display: flex;
+        align-items: flex-end;
+        min-height: clamp(15rem, 56vw, 23rem);
+        height: 100%;
+        padding: clamp(1.25rem, 3vw, 2rem);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 1.25rem;
+        background: linear-gradient(
+            180deg,
+            rgba(var(--studio-shadow), 0.08) 25%,
+            rgba(var(--studio-shadow), 0.96)
+          ),
+          url("images/4.jpg") center /
+            cover no-repeat;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+      }
+
+      #s04 .s04-photo-caption {
+        margin: 0;
+        padding-left: 0.85rem;
+        border-left: 3px solid var(--studio-bright);
+        color: #fff;
+        font-size: clamp(1.3rem, 2.5vw, 2rem);
+        font-weight: 800;
+        line-height: 1.45;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      }
+
+      #s04 .s04-eyebrow {
+        display: inline-block;
+        margin: 0 0 0.8rem;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid var(--studio-accent);
+        border-radius: 999px;
+        color: var(--studio-accent);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      #s04 .s04-title {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.85rem, 4vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      #s04 .s04-title span {
+        color: var(--studio-accent);
+        white-space: nowrap;
+      }
+
+      #s04 .s04-story {
+        display: grid;
+        gap: 1rem;
+      }
+
+      #s04 .s04-story h3 {
+        margin: 0 0 0.25rem;
+        color: var(--studio-accent);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      #s04 .s04-story p {
+        margin: 0;
+        color: #e0ebe6;
+        line-height: 1.75;
+      }
+
+      /* 四張成果卡片共用尺寸、圖示與數字樣式。 */
+      #s04 .s04-results {
+        margin-top: clamp(2rem, 4vw, 3.5rem);
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      #s04 .s04-results-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.4rem 1rem;
+        margin-bottom: 1rem;
+      }
+
+      #s04 .s04-results-header h3 {
+        margin: 0;
+        font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+        font-weight: 800;
+      }
+
+      #s04 .s04-results-header p {
+        margin: 0;
+        color: #c7d8cf;
+        font-size: 0.875rem;
+      }
+
+      #s04 .s04-stat {
+        height: 100%;
+        padding: 1rem 1.125rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 1rem;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.09),
+          rgba(255, 255, 255, 0.03)
+        );
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.17);
+      }
+
+      #s04 .s04-stat dt,
+      #s04 .s04-stat dd {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        margin: 0;
+      }
+
+      #s04 .s04-stat dt i {
+        color: var(--studio-bright);
+      }
+
+      #s04 .s04-stat dd {
+        margin-top: 0.5rem;
+      }
+
+      #s04 .s04-stat-number {
+        color: var(--studio-accent);
+        font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.12;
+      }
+
+      #s04 .s04-stat-unit {
+        font-weight: 700;
+      }
+
+      @media (min-width: 1200px) {
+        #s04 .s04-story {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem 1.5rem;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        #s04 .s04-photo {
+          height: auto;
+        }
+      }
+
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        #s04 .s04-stat {
+          transition: transform 180ms ease, border-color 180ms ease;
+        }
+
+        #s04 .s04-stat:hover {
+          transform: translateY(-3px);
+          border-color: var(--studio-accent);
+        }
+      }
+
+      /* s05 企業精神沿用招生輪播的三組品牌色。 */
+      #s05 {
+        padding-block: clamp(2.75rem, 6vw, 5rem);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: #121819;
+        color: #f4f9f6;
+      }
+
+      #s05 .s05-title {
+        margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+        font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        font-weight: 800;
+      }
+
+      #s05 .s05-card {
+        height: 100%;
+        padding: clamp(1.25rem, 3vw, 1.75rem);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-top: 3px solid var(--studio-bright);
+        border-radius: 1rem;
+        background: linear-gradient(145deg, rgb(var(--studio-shadow)), #1b2324);
+      }
+
+      #s05 .s05-icon {
+        display: inline-grid;
+        width: 2.75rem;
+        height: 2.75rem;
+        place-items: center;
+        margin-bottom: 0.875rem;
+        border-radius: 0.75rem;
+        background-color: rgba(255, 255, 255, 0.08);
+        color: var(--studio-bright);
+        font-size: 1.125rem;
+      }
+
+      #s05 .s05-card h3 {
+        margin: 0 0 0.625rem;
+        color: var(--studio-accent);
+        font-size: clamp(1.125rem, 2vw, 1.45rem);
+        font-weight: 800;
+        line-height: 1.4;
+      }
+
+      #s05 .s05-card p {
+        margin: 0;
+        color: #e0ebe6;
+        line-height: 1.75;
+      }
+
+      /* s06 經營理念沿用招生輪播的葉片綠與暖金色。 */
+      #s06 {
+        background-color: #121819;
+        color: #e0ebe6;
+      }
+
+      #s06 .s06-copy {
+        line-height: 1.8;
+      }
+
+      #s06 .s06-title {
+        margin-bottom: 1rem;
+        color: #f4f9f6;
+        font-size: clamp(1.65rem, 3vw, 2.5rem);
+        font-weight: 800;
+      }
+
+      #s06 .s06-value {
+        height: 100%;
+        padding: 1rem;
+        border-radius: 0.875rem;
+        border-top: 2px solid var(--studio-bright);
+        background: linear-gradient(145deg, rgb(var(--studio-shadow)), #1b2324);
+      }
+
+      #s06 .s06-value h3 {
+        margin-bottom: 0.5rem;
+        color: var(--studio-accent);
+        font-size: 1.125rem;
+        font-weight: 700;
+      }
+
+      #s06 .s06-value p {
+        margin: 0;
+      }
+
+      #s06 .s06-more {
+        background-color: var(--studio-accent);
+        color: #1c1719;
+        font-weight: 700;
+      }
+
+      #s06 .s06-more:hover,
+      #s06 .s06-more:focus-visible {
+        background-color: var(--studio-bright);
+        color: #1c1719;
+      }
+
+      /* 手機版讓原圖留在文案上方，避免絕對定位與文字重疊。 */
+      @media (max-width: 767.98px) {
+        #s06 > .row > .col-md-5 {
+          position: static !important;
+          min-height: 14rem;
+          background-position: center;
+          background-size: cover;
+        }
+      }
+
+      /* s07 教學團隊沿用招生輪播的品牌色，並保留原有圖片。 */
+      #s07 {
+        padding-block: clamp(2.75rem, 6vw, 5rem);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: #121819;
+        color: #f4f9f6;
+      }
+
+      #s07 .s07-title {
+        margin-bottom: 0.5rem;
+        font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+        font-weight: 800;
+      }
+
+      #s07 .s07-intro {
+        margin-bottom: 1.5rem;
+        color: #e0ebe6;
+        line-height: 1.7;
+      }
+
+      #s07 .s07-card {
+        display: grid;
+        grid-template-columns: clamp(5rem, 10vw, 8rem) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(0.75rem, 2vw, 1.25rem);
+        height: 100%;
+        padding: clamp(1rem, 2.5vw, 1.5rem);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-top: 3px solid var(--studio-bright);
+        border-radius: 1rem;
+        background: linear-gradient(145deg, rgb(var(--studio-shadow)), #1b2324);
+      }
+
+      #s07 .s07-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 0.75rem;
+        object-fit: cover;
+      }
+
+      #s07 .s07-card h3 {
+        margin: 0 0 0.5rem;
+        color: var(--studio-accent);
+        font-size: clamp(1.125rem, 2vw, 1.4rem);
+        font-weight: 800;
+      }
+
+      #s07 .s07-card ul {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+        color: #e0ebe6;
+        line-height: 1.65;
+      }
+
+      #s07 .s07-card li + li {
+        margin-top: 0.25rem;
+      }
+
+      #s07 .s07-card li::marker {
+        color: var(--studio-bright);
+      }
+
+      @media (max-width: 359.98px) {
+        #s07 .s07-card {
+          grid-template-columns: 1fr;
+        }
+
+        #s07 .s07-image {
+          width: 5rem;
+        }
+      }
+
+      /* s08 課程方案沿用招生輪播的主題色。 */
+      #s08 {
+        padding-block: clamp(2.75rem, 6vw, 5rem);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(155deg, #172022, #121819 65%);
+        color: #f4f9f6;
+      }
+
+      #s08 .s08-title {
+        margin-bottom: 0.5rem;
+        font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+        font-weight: 800;
+      }
+
+      #s08 .s08-intro,
+      #s08 .s08-plan dd {
+        color: #e0ebe6;
+        line-height: 1.7;
+      }
+
+      #s08 .s08-intro {
+        margin-bottom: 1.5rem;
+      }
+
+      #s08 .s08-plans {
+        display: grid;
+        gap: 0.75rem;
+        margin: 0;
+      }
+
+      #s08 .s08-plan {
+        padding: 0.875rem 1rem;
+        border-inline-start: 3px solid var(--studio-bright);
+        border-radius: 0.75rem;
+        background: linear-gradient(120deg, rgb(var(--studio-shadow)), #1b2324);
+      }
+
+      #s08 .s08-plan dt {
+        margin-bottom: 0.25rem;
+        color: var(--studio-accent);
+        font-size: 1.125rem;
+      }
+
+      #s08 .s08-plan dd {
+        margin: 0;
+      }
+
+      #s08 .s08-photo {
+        height: 100%;
+        min-height: 20rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1.25rem;
+        background: linear-gradient(
+            180deg,
+            transparent 60%,
+            rgba(18, 24, 25, 0.55)
+          ),
+          url("images/10.jpg") center / cover
+            no-repeat;
+      }
+
+      /* s10 人才招募 */
+      #s10 {
+        padding-block: clamp(2.75rem, 6vw, 5rem);
+        background: linear-gradient(155deg, #1b2825, #121819 70%);
+        color: #f4f9f6;
+      }
+
+      #s10 h2 {
+        font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+        font-weight: 800;
+      }
+
+      #s10 .s10-card {
+        height: 100%;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-top: 3px solid var(--studio-bright);
+        border-radius: 1rem;
+        background: linear-gradient(145deg, rgb(var(--studio-shadow)), #1b2324);
+      }
+
+      #s10 .s10-photo {
+        height: clamp(8rem, 19vw, 12rem);
+        background-position: center;
+        background-size: cover;
+      }
+
+      #s10 .s10-photo--planning {
+        background-image: url("images/11.jpg");
+      }
+
+      #s10 .s10-photo--sales {
+        background-image: url("images/12.jpg");
+      }
+
+      #s10 .s10-card h3,
+      #s10 .s10-card summary {
+        color: var(--studio-accent);
+        font-weight: 700;
+      }
+
+      #s10 p,
+      #s10 .s10-card ul {
+        color: #e0ebe6;
+        line-height: 1.7;
+      }
+
+      #s10 .s10-card details {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      #s10 .s10-card summary {
+        cursor: pointer;
+      }
+
+      #s10 .s10-card summary:focus-visible {
+        outline: 2px solid var(--studio-bright);
+        outline-offset: 4px;
+      }
+
+      .studio-reveal {
+        animation-fill-mode: both;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .studio-reveal {
+          visibility: visible !important;
+          animation: none !important;
+        }
+      }
+
+      /* s03 在 Bootstrap 切換完成後，分層播放輪播文案。 */
+      @media (prefers-reduced-motion: no-preference) {
+        #s03 .studio-ad--sketch {
+          --s03-title-animation: fadeInUp;
+        }
+
+        #s03 .studio-ad--watercolor {
+          --s03-title-animation: fadeInDown;
+        }
+
+        #s03 .studio-ad--creative {
+          --s03-title-animation: zoomIn;
+        }
+
+        #s03 .carousel-item:is(.carousel-item-next, .carousel-item-prev):not(.active)
+          .studio-ad__content {
+          opacity: 0;
+        }
+
+        #s03 .carousel-item.active .studio-ad__tag {
+          animation: fadeInDown 420ms ease-out both;
+        }
+
+        #s03 .carousel-item.active .studio-ad__title {
+          animation: var(--s03-title-animation, fadeInUp) 640ms ease-out 90ms both;
+        }
+
+        #s03 .carousel-item.active .studio-ad__copy {
+          animation: fadeIn 520ms ease-out 220ms both;
+        }
+
+        #s03 .carousel-item.active .studio-ad__cta {
+          animation: fadeInUp 480ms ease-out 340ms backwards;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- s01 社群連結 --><!--字體使用 font awesome: https://fontawesome.com/; 教學網站:https://docs.fontawesome.com/web/setup/host-yourself/webfonts; 將fontawesome資料夾中要使用的css放到專案的css資料夾內，webfont整個資料夾複製到與專案css資料夾同一層級-->
+
+    <section id="s01" class="bg-secondary">
+      <div class="container">
+        <div class="text-end">
+          <i class="fa-brands fa-square-facebook text-primary fa-2x"></i>
+          <i class="fa-brands fa-twitter fa-2x"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- s02 選單 navbar -->
+    <section id="s02" class="bg-dark">
+      <div class="container">
+        <nav
+          class="navbar navbar-expand-lg bg-dark navbar-dark"
+          aria-label="主要導覽"
+        >
+          <div class="container-fluid">
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#navbarDrawer"
+              aria-controls="navbarDrawer"
+              aria-label="開啟導覽選單"
+            >
+              <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+            <div
+              class="offcanvas offcanvas-end text-bg-dark"
+              tabindex="-1"
+              id="navbarDrawer"
+              aria-labelledby="navbarDrawerLabel"
+            >
+              <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="navbarDrawerLabel">網站導覽</h5>
+                <button
+                  type="button"
+                  class="btn-close btn-close-white"
+                  data-bs-dismiss="offcanvas"
+                  aria-label="關閉導覽選單"
+                ></button>
+              </div>
+              <div class="offcanvas-body">
+                <ul class="navbar-nav me-lg-auto gap-2 mb-3 mb-lg-0">
+                  <li class="nav-item">
+                    <a
+                      class="nav-link btn btn-outline-light text-white studio-nav-link"
+                      href="#home"
+                      ><i class="fa-solid fa-house" aria-hidden="true"></i
+                      ><span>首頁</span></a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      class="nav-link btn btn-outline-light text-white studio-nav-link"
+                      href="#about"
+                      ><i class="fa-solid fa-user" aria-hidden="true"></i
+                      ><span>關於我們</span></a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      class="nav-link btn btn-outline-light text-white studio-nav-link"
+                      href="#courses"
+                      ><i class="fa-solid fa-book" aria-hidden="true"></i
+                      ><span>課程介紹</span></a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      class="nav-link btn btn-outline-light text-white studio-nav-link"
+                      href="#teachers"
+                      ><i class="fa-solid fa-pen-nib" aria-hidden="true"></i
+                      ><span>師資介紹</span></a
+                    >
+                  </li>
+                </ul>
+                <form
+                  class="d-flex gap-2 studio-search ms-lg-3 mb-3 mb-lg-0"
+                  role="search"
+                >
+                  <input
+                    class="form-control"
+                    type="search"
+                    placeholder="Search"
+                    aria-label="Search"
+                  />
+                  <button
+                    class="btn btn-outline-light"
+                    type="submit"
+                    aria-label="Search"
+                  >
+                    <i
+                      class="fa-solid fa-magnifying-glass"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </form>
+                <div
+                  class="d-flex flex-wrap flex-shrink-0 justify-content-end gap-2 ms-lg-3"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-outline-light studio-account-button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#registerModal"
+                  >
+                    <i class="fa-regular fa-registered" aria-hidden="true"></i>
+                    <span>註冊</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-light studio-account-button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#loginModal"
+                  >
+                    <i class="fa-regular fa-registered" aria-hidden="true"></i>
+                    <span>登入</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!--register model -->
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="registerModal"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+      tabindex="-1"
+      aria-labelledby="registerModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header text-bg-warning">
+            <h1 class="modal-title fs-5" id="registerModalLabel">會員註冊</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-6">
+                <div class="mb-3">
+                  <label for="register-username" class="form-label">帳號</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name=""
+                    id="register-username"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="register-password" class="form-label">密碼</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    name=""
+                    id="register-password"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="register-confirm-username" class="form-label"
+                    >確認帳號</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    name=""
+                    id="register-confirm-username"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="register-email" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    name=""
+                    id="register-email"
+                  />
+                </div>
+              </div>
+              <div class="col-6">會員守則</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <a
+              href="#"
+              class="me-auto text-decoration-none"
+              data-bs-toggle="modal"
+              data-bs-target="#loginModal"
+              >已有帳號，登入去</a
+            >
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              取消
+            </button>
+            <button type="button" class="btn btn-primary">確認送出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--login model -->
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="loginModal"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+      tabindex="-1"
+      aria-labelledby="loginModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header text-bg-warning">
+            <h1 class="modal-title fs-5" id="loginModalLabel">會員登入</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row">
+              <div class="col-6">
+                <div class="mb-3">
+                  <label for="login-username" class="form-label">帳號</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name=""
+                    id="login-username"
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="login-password" class="form-label">密碼</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    name=""
+                    id="login-password"
+                  />
+                </div>
+              </div>
+              <div class="col-6">登入須知</div>
+            </div>
+          </div>
+          <div class="modal-footer d-flex">
+            <a
+              href="#"
+              class="me-auto text-decoration-none"
+              data-bs-toggle="modal"
+              data-bs-target="#registerModal"
+              >尚未註冊，註冊去</a
+            >
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              取消
+            </button>
+            <button type="button" class="btn btn-primary">確認送出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 招生輪播：沿用 Bootstrap 切換與既有會員註冊視窗 -->
+    <section id="s03">
+      <div
+        id="carouselExampleCaptions"
+        class="carousel slide studio-ad"
+        data-bs-ride="false"
+        role="region"
+        aria-label="繪畫工作坊招生課程"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="素描入門"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide-to="1"
+            aria-label="水彩練習"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carouselExampleCaptions"
+            data-bs-slide-to="2"
+            aria-label="主題創作"
+          ></button>
+        </div>
+
+        <div class="carousel-inner">
+          <!-- 素描入門：珊瑚紅 -->
+          <div class="carousel-item studio-ad--sketch active">
+            <div class="carousel-caption studio-ad__caption">
+              <div class="studio-ad__content">
+                <p class="studio-ad__tag">
+                  <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                  素描入門・零基礎適合
+                </p>
+                <h2 class="studio-ad__title">
+                  從第一筆開始<br /><span>畫出光影與立體感</span>
+                </h2>
+                <p class="studio-ad__copy">
+                  想學畫畫，卻常卡在起稿？從靜物觀察開始，練習用簡單線條抓住輪廓，再用比例、排線與明暗畫出立體感。老師會示範如何拆解形體，並在實作中陪你調整下筆方式。從單一物件到完整構圖，把課堂方法帶回家，也能練習畫出身邊的物件。
+                </p>
+                <button
+                  type="button"
+                  class="studio-ad__cta"
+                  data-bs-toggle="modal"
+                  data-bs-target="#registerModal"
+                >
+                  加入會員
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 水彩練習：葉片綠 -->
+          <div class="carousel-item studio-ad--watercolor">
+            <div class="carousel-caption studio-ad__caption">
+              <div class="studio-ad__content">
+                <p class="studio-ad__tag">
+                  <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+                  水彩練習・調色與水分控制
+                </p>
+                <h2 class="studio-ad__title">
+                  把日常風景<br /><span>畫成一幅水彩</span>
+                </h2>
+                <p class="studio-ad__copy">
+                  從一張色票認識顏料的透明感，跟著示範練習調色、控水與疊色。你會用濕畫法畫出柔和的天空，用乾畫法描繪花瓣與葉片，再透過留白保留畫面的光。帶上喜歡的花草或風景照片，把水分控制與配色練習用在自己的作品裡。
+                </p>
+                <button
+                  type="button"
+                  class="studio-ad__cta"
+                  data-bs-toggle="modal"
+                  data-bs-target="#registerModal"
+                >
+                  加入會員
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 主題創作：暖金色 -->
+          <div class="carousel-item studio-ad--creative">
+            <div class="carousel-caption studio-ad__caption">
+              <div class="studio-ad__content">
+                <p class="studio-ad__tag">
+                  <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                  主題創作・從草圖到完稿
+                </p>
+                <h2 class="studio-ad__title">
+                  把腦中的點子<br /><span>畫成自己的作品</span>
+                </h2>
+                <p class="studio-ad__copy">
+                  從一張照片、一段故事或生活中的觀察出發，收集參考圖，畫幾張小草圖比較構圖，再試配適合主題的色彩。老師會陪你找出畫面重點，練習用筆觸與色塊表現氣氛。帶著草圖參與作品討論，依回饋調整細節，完成一幅能說出自己想法的畫。
+                </p>
+                <button
+                  type="button"
+                  class="studio-ad__cta"
+                  data-bs-toggle="modal"
+                  data-bs-target="#registerModal"
+                >
+                  加入會員
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="carousel-control-prev"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">上一張</span>
+        </button>
+        <button
+          type="button"
+          class="carousel-control-next"
+          data-bs-target="#carouselExampleCaptions"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">下一張</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- S04 品牌歷程與教學成果 -->
+    <section id="s04" class="studio-ad--watercolor" aria-labelledby="s04-title">
+      <div class="container">
+        <!-- 桌面左圖右文，手機依序呈現 -->
+        <div class="row g-4 g-lg-5 align-items-stretch">
+          <div class="col-md-4">
+            <div class="s04-photo studio-reveal wow animate__zoomIn" data-wow-duration="0.8s" data-wow-delay="0s" data-wow-iteration="1">
+              <p class="s04-photo-caption">
+                從觀察開始，<br />用作品說出想法。
+              </p>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <p class="s04-eyebrow" lang="en">OUR STORY</p>
+            <h2 id="s04-title" class="s04-title studio-reveal wow animate__fadeInDown" data-wow-duration="0.65s" data-wow-delay="0s" data-wow-iteration="1">
+              從 <span>2020 年</span>起，在台中陪你走進創作
+            </h2>
+
+            <div class="s04-story">
+              <div>
+                <h3>創立理念</h3>
+                <p>
+                  2020
+                  年，我們在台中成立美術繪畫班，希望讓想學畫的人能循序練習，從觀察、構圖到色彩，一步步把想法畫出來。教室以素描、水彩與主題創作為起點，也讓學員有機會和老師討論作品背後的選擇。
+                </p>
+              </div>
+              <div>
+                <h3>專業師資與實作教學</h3>
+                <p>
+                  由具備繪畫與設計專長的老師帶領，課程結合示範、實作與講評。學員從短練習掌握技法，再透過主題作業整合所學。老師會依作品給予具體回饋，協助學員找出下一步的練習方向。
+                </p>
+              </div>
+              <div>
+                <h3>從紙筆延伸到數位</h3>
+                <p>
+                  隨著創作工具的演進，我們將數位繪圖與影像編修納入課程。學員先把紙上構圖與色彩觀念帶進數位畫布，再透過筆刷、圖層與檔案整理，練習從草稿、修正到完成輸出的工作流程。
+                </p>
+              </div>
+              <div>
+                <h3>學員成長與職涯支持</h3>
+                <p>
+                  對有進修或求職目標的學員，我們提供作品集編排與職涯方向的討論，協助整理練習成果、說明創作過程，並規劃下一階段的技能練習。我們希望學員帶走的是能持續用在學習與工作中的方法。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 成果數字統一使用 s04-stat-number，供日後串接計數動畫 -->
+        <div class="s04-results">
+          <div class="s04-results-header">
+            <h3>教學成果</h3>
+            <p>以下為網站練習用示意數據</p>
+          </div>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 mb-0">
+            <div class="col">
+              <dl class="s04-stat mb-0">
+                <dt>
+                  <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+                  累計培訓學員
+                </dt>
+                <dd>
+                  <strong class="s04-stat-number">3,500</strong
+                  ><span class="s04-stat-unit">位</span>
+                </dd>
+              </dl>
+            </div>
+            <div class="col">
+              <dl class="s04-stat mb-0">
+                <dt>
+                  <i class="fa-solid fa-book" aria-hidden="true"></i>
+                  專業課程規劃
+                </dt>
+                <dd>
+                  <strong class="s04-stat-number">80</strong
+                  ><span class="s04-stat-unit">門</span>
+                </dd>
+              </dl>
+            </div>
+            <div class="col">
+              <dl class="s04-stat mb-0">
+                <dt>
+                  <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                  專業師資團隊
+                </dt>
+                <dd>
+                  <strong class="s04-stat-number">35</strong
+                  ><span class="s04-stat-unit">位</span>
+                </dd>
+              </dl>
+            </div>
+            <div class="col">
+              <dl class="s04-stat mb-0">
+                <dt>
+                  <i class="fa-solid fa-star" aria-hidden="true"></i>
+                  學員課程滿意度
+                </dt>
+                <dd>
+                  <strong class="s04-stat-number">98</strong
+                  ><span class="s04-stat-unit">%</span>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- s05 企業精神 -->
+    <section id="s05" aria-labelledby="s05-title">
+      <div class="container">
+        <h2 id="s05-title" class="s05-title">企業精神</h2>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-4">
+            <article class="s05-card studio-ad--sketch studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0s" data-wow-iteration="1">
+              <i class="fa-solid fa-brush s05-icon" aria-hidden="true"></i>
+              <h3>從觀察打好基本功</h3>
+              <p>
+                我們從看懂眼前的形狀、比例與明暗開始，讓學員知道每一筆為什麼這樣畫。老師透過示範與逐步練習，陪學員比較草圖和完成稿，找出可以調整的地方，把課堂學到的方法帶進下一件作品。
+              </p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="s05-card studio-ad--watercolor studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0.1s" data-wow-iteration="1">
+              <i class="fa-solid fa-brush s05-icon" aria-hidden="true"></i>
+              <h3>用實作探索不同媒材</h3>
+              <p>
+                從素描、水彩到數位繪圖，我們鼓勵學員用不同媒材表現同一個主題。透過試色、構圖和圖層練習，學員可以比較工具帶來的效果，理解哪些技法適合自己的想法，再把這些選擇用在完整作品裡。
+              </p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="s05-card studio-ad--creative studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0.2s" data-wow-iteration="1">
+              <i class="fa-solid fa-brush s05-icon" aria-hidden="true"></i>
+              <h3>陪每位學員規劃下一步</h3>
+              <p>
+                每位學員的起點和目標都不同。我們透過作品講評，協助學員看見自己的進步，並把下一步拆成可以實行的練習。對有進修或求職計畫的人，也會一起整理作品和創作過程，為作品集準備打下基礎。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- s06 經營理念 -->
+    <section
+      id="s06"
+      class="position-relative studio-ad--creative"
+      aria-labelledby="s06-title"
+    >
+      <div class="row g-0">
+        <div
+          class="col-md-5 position-absolute top-0 bottom-0"
+          style="
+            background-image: url(images/5.jpg);
+          "
+        ></div>
+      </div>
+      <div class="container">
+        <div class="row justify-content-end">
+          <div class="col-md-7 py-5 s06-copy studio-reveal wow animate__fadeIn" data-wow-duration="0.75s" data-wow-delay="0s" data-wow-iteration="1">
+            <h2 id="s06-title" class="s06-title">
+              從一間畫室，走向更多創作可能
+            </h2>
+            <p>
+              2020
+              年，我們在台中成立美術繪畫班，希望讓想畫畫的人有一個可以安心練習、提問與交流的地方。課程從素描、水彩與主題創作出發，帶學員看懂比例、明暗與色彩，再把基本功用在自己關心的題材上。老師在示範之後會留時間給學員實作，並透過講評說明一幅作品可以從哪些地方開始調整。
+            </p>
+            <p>
+              隨著創作工具與學員需求改變，我們把數位繪圖和影像編修納入練習，讓紙上的構圖與色彩觀念也能用在螢幕上。課程從草稿、試色一路做到完稿，讓學員有機會回頭檢視自己的選擇。對想繼續進修或求職的學員，我們也會討論作品的取捨與排序，協助他們把練習成果整理成能清楚說明創作過程的作品集。持續調整教法，是為了讓學員在結束課程後，仍知道該如何練習與修正。
+            </p>
+            <button class="btn s06-more">查看更多</button>
+
+            <div class="row g-3 mt-3">
+              <div class="col-md-6">
+                <div class="s06-value studio-ad--watercolor">
+                  <h3>讓每一次練習都有方向</h3>
+                  <p>
+                    老師會把複雜的技法拆成可實作的小步驟，從草圖開始陪學員觀察、比較與修正。講評時，我們說明畫面哪裡有效、哪裡還能調整，讓學員逐漸建立自己的判斷方式，知道下一張作品該從何練起。
+                  </p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="s06-value studio-ad--creative">
+                  <h3>讓新工具服務於創作</h3>
+                  <p>
+                    從畫筆到繪圖板，我們鼓勵學員依主題選擇工具，並用不同媒材試做同一個構想。透過比較色彩、筆觸與調整流程，學員能找出適合自己的做法，並在作品集裡清楚呈現技法與創作思考。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- s07 教學團隊：依課程專長介紹四個教學角色 -->
+    <section id="s07" aria-labelledby="s07-title">
+      <div class="container">
+        <h2 id="s07-title" class="s07-title studio-reveal wow animate__fadeInDown" data-wow-duration="0.65s" data-wow-delay="0s" data-wow-iteration="1">教學團隊</h2>
+        <p class="s07-intro">
+          從紙上基本功到數位完稿，依照你想練習的方向認識各課程的教學重點。
+        </p>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6">
+            <article class="s07-card studio-ad--sketch studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0s" data-wow-iteration="1">
+              <img
+                class="s07-image"
+                src="images/6.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <h3>素描與造形講師</h3>
+                <ul>
+                  <li>靜物觀察、比例測量與透視起稿</li>
+                  <li>排線、明暗分組與材質表現</li>
+                  <li>透過草圖講評，找出構圖與形體的調整方向</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="s07-card studio-ad--watercolor studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0.1s" data-wow-iteration="1">
+              <img
+                class="s07-image"
+                src="images/7.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <h3>水彩與色彩講師</h3>
+                <ul>
+                  <li>透明水彩調色、控水與疊色</li>
+                  <li>運用乾濕畫法描繪花草與風景</li>
+                  <li>從試色到完稿，練習留白與畫面層次</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="s07-card studio-ad--creative studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0s" data-wow-iteration="1">
+              <img
+                class="s07-image"
+                src="images/8.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <h3>主題創作與作品集講師</h3>
+                <ul>
+                  <li>從生活觀察發展題材、草圖與系列作品</li>
+                  <li>透過作品講評，釐清畫面重點與修改順序</li>
+                  <li>整理作品排序與創作說明，準備作品集</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="s07-card studio-ad--watercolor studio-reveal wow animate__fadeInUp" data-wow-duration="0.65s" data-wow-delay="0.1s" data-wow-iteration="1">
+              <img
+                class="s07-image"
+                src="images/9.jpg"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <h3>數位繪圖講師</h3>
+                <ul>
+                  <li>數位畫布、筆刷與圖層的操作練習</li>
+                  <li>從線稿、配色到完稿，建立檔案整理習慣</li>
+                  <li>依作品用途練習影像修整與輸出</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--課程方案-->
+    <section id="s08" aria-labelledby="s08-title">
+      <script>
+        if ("IntersectionObserver" in window) {
+          const courseSection = document.getElementById("s08");
+          courseSection.style.opacity = "0";
+
+          const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+
+            courseSection.querySelectorAll("[data-s08-animation]").forEach((element) => {
+              element.style.animationDuration = element.dataset.wowDuration;
+              element.style.animationDelay = element.dataset.wowDelay;
+              element.style.animationIterationCount = element.dataset.wowIteration;
+              element.classList.add("animate__animated", element.dataset.s08Animation);
+            });
+
+            courseSection.style.removeProperty("opacity");
+            observer.disconnect();
+          });
+
+          document.addEventListener("DOMContentLoaded", () => {
+            observer.observe(courseSection);
+          }, { once: true });
+        }
+      </script>
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-stretch">
+          <div class="col-md-7">
+            <h2 id="s08-title" class="s08-title" data-s08-animation="animate__backInDown" data-wow-duration="3s"
+                data-wow-delay="0s"
+                data-wow-iteration="1">課程方案</h2>
+            <p class="s08-intro" data-s08-animation="animate__backInLeft" data-wow-duration="3s"
+                data-wow-delay="0s"
+                data-wow-iteration="1">
+              從素描與水彩打底，也能依學習目標進一步探索主題創作、數位繪圖或作品集整理。
+            </p>
+
+            <!-- 各方案以課程名稱與簡介成對呈現。 -->
+            <dl class="s08-plans">
+              <div
+                class="s08-plan studio-ad--sketch" data-s08-animation="animate__bounceInDown"
+                data-wow-duration="3s"
+                data-wow-delay="0s"
+                data-wow-iteration="1"
+              >
+                <dt>素描基礎</dt>
+                <dd>
+                  適合初次學畫或想補強基本功的學員。從靜物觀察、比例與透視開始，透過排線與明暗練習畫出形體和空間感。
+                </dd>
+              </div>
+              <div class="s08-plan studio-ad--watercolor" data-s08-animation="animate__bounceInDown"            data-wow-duration="3s"
+                data-wow-delay="1s"
+                data-wow-iteration="1">
+                <dt>水彩與色彩</dt>
+                <dd>
+                  從調色、控水與留白入手，練習乾畫法與濕畫法。以花草或風景為題，把色彩搭配與疊色技巧用在完整作品中。
+                </dd>
+              </div>
+              <div class="s08-plan studio-ad--creative" data-s08-animation="animate__bounceInDown" data-wow-duration="3s"
+                data-wow-delay="2s"
+                data-wow-iteration="1">>
+                <dt>主題創作</dt>
+                <dd>
+                  適合已有基礎、想發展個人題材的學員。從參考圖與多張構圖草稿開始，經過配色試驗和作品講評，逐步完成一幅主題作品。
+                </dd>
+              </div>
+              <div class="s08-plan studio-ad--watercolor" data-s08-animation="animate__bounceInDown" data-wow-duration="3s"
+                data-wow-delay="3s"
+                data-wow-iteration="1">
+                <dt>數位繪圖</dt>
+                <dd>
+                  認識數位畫布、筆刷與圖層管理，練習從線稿到上色的流程，並依展示需求調整尺寸、整理檔案與輸出。
+                </dd>
+              </div>
+              <div class="s08-plan studio-ad--creative" data-s08-animation="animate__bounceInDown" data-wow-duration="3s"
+                data-wow-delay="4s"
+                data-wow-iteration="1">
+                <dt>作品集整理</dt>
+                <dd>
+                  適合有進修或求職方向的學員。依用途篩選與排列作品、整理草圖與過程紀錄，練習用簡短文字說明創作選擇。
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- 保留原圖，桌面與平板由 Grid 預留獨立的圖片欄位。 -->
+          <div class="col-md-5 d-none d-md-block" aria-hidden="true">
+            <div class="s08-photo" data-s08-animation="animate__fadeIn" data-wow-duration="3s"
+                data-wow-delay="4s"
+                data-wow-iteration="1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="s09">
+      <div class="container py-4">
+        <div class="row">
+          <div class="col-md0-6">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3639.5428347751513!2d120.5918509753496!3d24.1877608783744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3469158c09fc1c6f%3A0x1155c09505e080ed!2z5p2x5rW36Jed6KGT6KGX5ZWG5ZyI!5e0!3m2!1szh-TW!2stw!4v1796023403918!5m2!1szh-TW!2stw"
+              width="600"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </div>
+          <div class="col-md-6">
+            <div class="h4 fw-900 text-center my-3">課程諮詢</div>
+            <div class="mb-3">
+              <label for="s09-username" class="form-label">姓名</label>
+              <input type="text" id="s09-username" class="form-control" />
+            </div>
+            <div class="mb-3">
+              <label for="s09-num" class="form-label">人數</label>
+              <input
+                type="number"
+                min="1"
+                max="50"
+                id="s09-num"
+                class="form-control"
+              />
+            </div>
+            <div class="mb-3">
+              <select name="" id="" class="form-select form-select-lg">
+                <option value="" class="text-center" selected disabled>
+                  ---請選擇課程---
+                </option>
+                <option value="水彩">水彩</option>
+                <option value="油畫">油畫</option>
+                <option value="素描">素描</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <select name="" id="" class="form-select form-select-lg">
+                <option value="" class="text-center" selected disabled>
+                  ---請選擇縣市---
+                </option>
+                <option value="台中">台中</option>
+                <option value="台南">台南</option>
+                <option value="高雄">高雄</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- s10 人才招募 -->
+    <section id="s10" aria-labelledby="s10-title">
+      <div class="container">
+        <h2 id="s10-title" class="studio-reveal wow animate__fadeInDown" data-wow-duration="0.65s" data-wow-iteration="1">加入我們</h2>
+        <p class="mb-4">
+          和我們一起規劃繪畫課程，陪學員找到適合自己的學習方向。
+        </p>
+
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6">
+            <article class="s10-card studio-ad--watercolor studio-reveal wow animate__fadeInUp" data-wow-duration="0.7s" data-wow-delay="0s" data-wow-iteration="1">
+              <div
+                class="s10-photo s10-photo--planning"
+                aria-hidden="true"
+              ></div>
+              <div class="p-3 p-lg-4">
+                <h3 class="h4 mb-3">課程規劃經理</h3>
+                <ul class="mb-0 ps-3">
+                  <li>
+                    <strong>工作內容：</strong
+                    >規劃素描、水彩與數位繪圖課程，協調講師、教材與排課，依學員回饋調整內容。
+                  </li>
+                  <li>
+                    <strong>學經歷：</strong
+                    >具課程設計、教學行政或專案管理經驗。美術、設計或教育相關背景尤佳。
+                  </li>
+                  <li><strong>薪資：</strong>待確認。</li>
+                </ul>
+                <details>
+                  <summary>查看應徵準備資料</summary>
+                  <p class="mt-2 mb-0">
+                    可準備履歷及一份課程企劃或活動案例，簡述你的分工與執行成果。
+                  </p>
+                </details>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6">
+            <article class="s10-card studio-ad--creative studio-reveal wow animate__fadeInUp" data-wow-duration="0.7s" data-wow-delay="0.12s" data-wow-iteration="1">
+              <div class="s10-photo s10-photo--sales" aria-hidden="true"></div>
+              <div class="p-3 p-lg-4">
+                <h3 class="h4 mb-3">業務經理</h3>
+                <ul class="mb-0 ps-3">
+                  <li>
+                    <strong>工作內容：</strong
+                    >回覆課程諮詢、安排試聽與報名，追蹤招生進度並洽談合作。
+                  </li>
+                  <li>
+                    <strong>學經歷：</strong
+                    >具招生、顧客服務或業務開發經驗，能掌握學員需求並清楚介紹課程。
+                  </li>
+                  <li><strong>薪資：</strong>待確認。</li>
+                </ul>
+                <details>
+                  <summary>查看應徵準備資料</summary>
+                  <p class="mt-2 mb-0">
+                    可準備履歷及一個招生、顧客服務或合作開發案例，說明你如何處理需求與追蹤成果。
+                  </p>
+                </details>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="mt-3 mb-0 small">投遞方式待公告。</p>
+      </div>
+    </section>
+
+    <!-- S11 友站連結，使用bootstrap 5.3 nav and tabs-->
+    <section id="s11">
+      <div class="container">
+        <ul class="nav">
+          <li class="nav-item">
+            <a class="nav-link disabled fw-900">Powered By 跨平台 2026.12</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#">差勤系統</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">物料系統</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled fw-900">台中市工業一路100號</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <!--使用 counterup2 製造出數字動態顯示之效果 https://github.com/bfintal/Counter-Up2 ，https://codepen.io/bfintal/pen/zYzOGpZ-->
+    <script src="https://unpkg.com/counterup2@2.0.2/dist/index.js"></script>
+    <script src="js/jquery-4.0.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      const counterUp = window.counterUp.default;
+
+      const callback = (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting && !el.classList.contains("is-visible")) {
+            counterUp(el, {
+              duration: 2000,
+              delay: 16,
+            });
+            el.classList.add("is-visible");
+          }
+        });
+      };
+
+      const IO = new IntersectionObserver(callback, { threshold: 1 });
+
+      document.querySelectorAll("#s04 .s04-stat-number").forEach((number) => {
+        IO.observe(number);
+      });
+
+      //s09 - 縣市選單
+      $.ajax({
+        type: "GET",
+        url: "js/CityCountyData.json",
+        dataType: "json",
+        success: function (data) {
+          console.log(data);
+
+          $("#s09-select-city").empty();
+          $("#s09-select-city").append(
+            `<option value="" class="text-center" selected disabled>---請選擇縣市---</option>`
+          );
+          data.forEach(function (item) {
+            let strHTML = `<option value="${item.CityName}">${item.CityName}</option>`;
+            $("#s09-select-city").append(strHTML);
+          });
+        },
+        error: function () {
+          swal.fire({
+            title: "連線錯誤",
+            text: "取得縣市資料錯誤!",
+            icon: "error",
+          });
+        },
+      });
+    </script>
+    <script src="js/wow.min.js"></script>
+    <script>
+      new WOW().init();
+    </script>
+  </body>
+</html>

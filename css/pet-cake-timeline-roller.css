@@ -1,0 +1,87 @@
+/* 奶油白 × 草莓粉 × 香檳金；沿用原本 Bootstrap 交錯雙欄與圖片高度。 */
+.pet-cake-page {
+    --cake-ink: #61483e;
+    --cake-rose: #a8586d;
+    --cake-gold: #bb9460;
+    color: var(--cake-ink);
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: radial-gradient(circle at 1px 1px, #d7bca33b 1px, transparent 1.5px) 0 0 / 22px 22px, #fff8ef;
+}
+.brand-banner {
+    position: relative;
+    border: 1px solid #dec5a7;
+    border-radius: 26px 26px 12px 12px;
+    background: linear-gradient(120deg, #fffdf8, #fce8e7 60%, #fff4de);
+    box-shadow: 0 8px 24px #8053310c;
+}
+.brand-eyebrow { display: block; color: #886338; font-size: 11px; letter-spacing: .2em; margin: 4px 0 10px; }
+.brand-title { color: #795044; font-size: clamp(24px, 3.5vw, 38px); font-weight: 800; letter-spacing: .06em; margin: 0 0 10px; }
+.brand-subtitle { color: #85685c; font-size: 14px; line-height: 1.8; margin: 0; }
+.cake-timeline { position: relative; }
+.cake-timeline::before {
+    position: absolute; content: ""; top: 0; bottom: 0; left: 50%;
+    width: 10px; transform: translateX(-50%); border-radius: 12px;
+    background: repeating-linear-gradient(to bottom, #dec4a4 0 10px, #f1dfc9 10px 18px);
+}
+.timeline-section-pointer { position: relative; }
+.timeline-section-pointer::before {
+    position: absolute; content: "♥"; width: 30px; height: 30px;
+    left: 50%; top: -5px; transform: translateX(-50%); z-index: 2;
+    display: grid; place-items: center; border-radius: 50%;
+    background: #fff8ee; border: 2px solid #bf9b6e; color: #b66377;
+    font-size: 14px; box-shadow: 0 0 0 4px #fff8ef;
+    transition: background-color .2s ease, color .2s ease;
+}
+.timeline-section-pointer:hover::before { background: #b66377; color: #fff; }
+.cake-timeline .img-box {
+    border: 5px solid #fffdf8; border-radius: 24px;
+    outline: 1px solid #e5cfb6; outline-offset: -1px;
+    box-shadow: 0 8px 20px #75503a12;
+}
+.story-card {
+    --stage-accent: #a8586d;
+    min-height: 280px; padding: 22px 26px;
+    border: 1px solid #e7cfb9; border-radius: 24px;
+    background: linear-gradient(140deg, #fffefa, #fff0ed);
+    box-shadow: 0 8px 20px #75503a0b;
+}
+.stage-2 { --stage-accent: #62775a; background: linear-gradient(140deg, #fffefa, #f0f3e7); }
+.stage-3 { --stage-accent: #956532; background: linear-gradient(140deg, #fffefa, #fff1d9); }
+.stage-4 { --stage-accent: #85628e; background: linear-gradient(140deg, #fffefa, #f6edf7); }
+.story-year { color: var(--stage-accent); font-family: Georgia, "Microsoft JhengHei", serif; font-size: 25px; font-weight: 700; letter-spacing: .06em; }
+.story-kicker { margin: 6px 0 12px; color: var(--stage-accent); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+.story-title { color: var(--cake-ink); font-size: clamp(20px, 2.1vw, 27px); font-weight: 800; line-height: 1.5; margin-bottom: 12px; }
+.story-copy { color: #715b50; font-size: 15px; font-weight: 400; line-height: 1.95; margin: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 768px) {
+    .cake-timeline::before { left: -10px; }
+    .timeline-section-pointer::before { left: 0; }
+    .story-card { padding: 22px 20px; }
+    .brand-title { letter-spacing: .02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .timeline-section-pointer::before { transition: none; }
+}
+
+/* Roller 專屬樣式：保留原有右、左、上、下四種滑入方向。 */
+.pet-cake-page .cake-photo :is(.roller-box, .roller-box-l, .roller-box-T, .roller-box-D) {
+    background: linear-gradient(135deg, #65453540, #b6637773);
+    transition: transform .65s cubic-bezier(.22,.68,.25,1);
+}
+.pet-cake-page .cake-photo:focus-within :is(.roller-box, .roller-box-l, .roller-box-T, .roller-box-D) { transform: translate(0, 0); }
+.cake-button {
+    border: 1px solid #c29d71; border-radius: 999px; padding: 11px 24px;
+    color: #724c3f; background: #fff6e9; font-size: 15px; font-weight: 700;
+    letter-spacing: .08em; box-shadow: 0 5px 18px #59352726;
+}
+.cake-button:hover, .cake-button:focus-visible { color: #fff; background: #925365; border-color: #fff0dd; }
+.cake-button:focus-visible, .story-card:focus-visible { outline: 3px solid #925365; outline-offset: 3px; }
+.story-card { scroll-margin-top: 20px; }
+@media (hover: none) {
+    .pet-cake-page .cake-photo :is(.roller-box, .roller-box-l, .roller-box-T, .roller-box-D) {
+        transform: translate(0, 0); background: linear-gradient(transparent 45%, #61483e80);
+        align-items: flex-end; padding-bottom: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pet-cake-page .cake-photo :is(.roller-box, .roller-box-l, .roller-box-T, .roller-box-D) { transition: none; }
+}
